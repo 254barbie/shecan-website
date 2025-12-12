@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>She Can Initiative</title>
+  <meta name="description" content="She Can — empowering girls through mentorship, education, creativity and leadership." />
+  <style>
+    /* ========== Brand palette (customize to match your logo) ========== */
+    :root{
+      --pink-100:#ffeef6;
+      --pink-500:#f6a8d8; /* primary */
+      --brown-700:#5a3f36; /* grounding */
+      --white:#ffffff;
+      --gold:#d4a637;
+      --max-width:1100px;
+    }
+
+    /* ========== Reset & base ========== */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Noto Sans",sans-serif;
+      color:var(--brown-700);
+      background:linear-gradient(180deg,var(--pink-100),#fff 60%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    a{color:inherit;text-decoration:none}
+
+    /* ========== Container & utilities ========== */
+    .container{max-width:var(--max-width);margin:0 auto;padding:0 20px}
+    .center{text-align:center}
+    .flex{display:flex}
+    .btn{display:inline-block;padding:12px 20px;border-radius:999px;font-weight:600;cursor:pointer}
+
+    /* ========== Header / Nav ========== */
+    header.site-header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,0.85);backdrop-filter:blur(6px);border-bottom:1px solid rgba(90,63,54,0.06)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo-placeholder{width:54px;height:54px;border-radius:12px;background:linear-gradient(135deg,var(--pink-500),var(--gold));display:flex;align-items:center;justify-content:center;color:var(--white);font-weight:700}
+    nav a{margin-left:18px;font-weight:600}
+
+    /* Mobile menu */
+    .nav-toggle{display:none}
+
+    /* ========== Hero ========== */
+    .hero{padding:72px 20px 60px}
+    .hero-grid{display:grid;grid-template-columns:1fr 460px;gap:40px;align-items:center}
+    .hero h1{font-size:40px;margin:0 0 12px;line-height:1.05}
+    .hero p{margin:0 0 22px;color:rgba(90,63,54,0.9)}
+    .cta-row{display:flex;gap:14px;align-items:center}
+    .btn-primary{background:var(--brown-700);color:var(--white)}
+    .btn-outline{border:2px solid var(--brown-700);background:transparent;color:var(--brown-700)}
+
+    /* Hero art card */
+    .art-card{background:var(--white);border-radius:18px;padding:28px;box-shadow:0 10px 30px rgba(90,63,54,0.06)}
+    .art-figure{width:100%;height:320px;border-radius:12px;background:linear-gradient(180deg,#ffeaf4,#fff);display:flex;align-items:center;justify-content:center;color:var(--brown-700);font-weight:700}
+
+    /* ========== Sections ========== */
+    section{padding:56px 0}
+    .section-title{font-size:28px;margin-bottom:12px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--white);padding:18px;border-radius:12px;box-shadow:0 8px 22px rgba(90,63,54,0.04)}
+
+    /* ========== Gallery ========== */
+    .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .gallery-grid img{width:100%;height:160px;object-fit:cover;border-radius:8px;cursor:pointer}
+
+    /* ========== Donate & Volunteer ========== */
+    .donate-box{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:center}
+    .donate-amounts{display:flex;gap:10px;flex-wrap:wrap}
+    .amount{padding:10px 14px;border-radius:999px;cursor:pointer;background:#fff;border:1px solid rgba(90,63,54,0.06)}
+    form.volunteer-form{display:grid;gap:10px}
+    input,textarea,select{padding:10px;border-radius:8px;border:1px solid rgba(90,63,54,0.12)}
+
+    /* ========== Blog ========== */
+    .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .post{background:var(--white);border-radius:12px;overflow:hidden}
+    .post img{width:100%;height:160px;object-fit:cover}
+    .post-content{padding:14px}
+
+    /* ========== Footer ========== */
+    footer.site-footer{background:linear-gradient(180deg,var(--pink-100),var(--pink-100));padding:30px;border-top:1px solid rgba(90,63,54,0.04)}
+
+    /* ========== Responsive ========== */
+    @media (max-width:980px){
+      .hero-grid{grid-template-columns:1fr}
+      .cards{grid-template-columns:repeat(2,1fr)}
+      .gallery-grid{grid-template-columns:repeat(2,1fr)}
+      .donate-box{grid-template-columns:1fr}
+      .blog-grid{grid-template-columns:1fr}
+    }
+
+    @media (max-width:560px){
+      nav a{display:none}
+      .nav-toggle{display:block}
+      .logo-placeholder{width:44px;height:44px}
+      .hero h1{font-size:30px}
+    }
+
+    /* ========== Subtle animations ========== */
+    .fade-up{animation:fadeUp .7s ease both}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+    .pulse{animation:pulse 3s ease-in-out infinite}
+    @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.02)}100%{transform:scale(1)}}
+
+    /* modal lightbox */
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;z-index:120;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
+    .modal.open{visibility:visible;opacity:1}
+    .modal img{max-width:90vw;max-height:80vh;border-radius:8px}
+
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <div class="brand">
+      <div class="logo-placeholder" aria-hidden>SC</div>
+      <div>
+        <div style="font-weight:800;letter-spacing:0.4px">She Can Initiative</div>
+        <div style="font-size:12px;color:rgba(90,63,54,0.6)">Because She Can.</div>
+      </div>
+    </div>
+
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#programs">Programs</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#donate">Donate</a>
+      <a href="#volunteer">Volunteer</a>
+      <a href="#blog">Blog</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="fade-up">
+        <h1>She Can. She Will.</h1>
+        <p>We help girls discover their strengths, build leadership skills, and create opportunities through mentorship, workshops, and community projects.</p>
+        <div class="cta-row" style="margin-top:18px">
+          <a class="btn btn-primary" href="#donate">Donate</a>
+          <a class="btn btn-outline" href="#volunteer">Join as Volunteer</a>
+        </div>
+
+        <div style="margin-top:26px;display:flex;gap:12px;align-items:center">
+          <div style="width:48px;height:48px;border-radius:12px;background:var(--gold);display:flex;align-items:center;justify-content:center;color:var(--white);font-weight:700">★</div>
+          <div>
+            <div style="font-weight:700">Impact:</div>
+            <div style="font-size:14px;color:rgba(90,63,54,0.7)">Over 1200 girls reached through programs in 2024</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="art-card pulse">
+        <div class="art-figure" role="img" aria-label="She Can visual">
+          <!-- Replace this with your logo SVG or image -->
+          <div style="text-align:center">
+            <div style="font-size:28px;font-weight:800">SHE<br>CAN</div>
+            <div style="font-size:12px;margin-top:8px;color:rgba(90,63,54,0.6)">Empowerment for girls</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="container">
+    <div class="section-title center">About She Can</div>
+    <p class="center" style="max-width:800px;margin:8px auto 22px;color:rgba(90,63,54,0.85)">She Can is a community-led initiative that equips girls with the skills, confidence and opportunities to pursue their dreams. We run mentorship programs, leadership workshops, creative activities and safe spaces that nurture self-belief and ambition.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Mentorship</h3>
+        <p>One-to-one and group mentorship that builds resilience and goal-setting skills.</p>
+      </div>
+      <div class="card">
+        <h3>Workshops</h3>
+        <p>Practical workshops on leadership, public speaking, career planning and wellbeing.</p>
+      </div>
+      <div class="card">
+        <h3>Community</h3>
+        <p>Safe spaces and peer support networks where girls can connect and grow together.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMS -->
+  <section id="programs" class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap">
+      <div>
+        <div class="section-title">Programs & Activities</div>
+        <p style="max-width:620px;color:rgba(90,63,54,0.8)">Our programs are designed to be hands-on, accessible and culturally sensitive. We tailor activities to different age groups and needs.</p>
+      </div>
+      <div style="min-width:220px;text-align:right">
+        <a class="btn btn-primary" href="#volunteer">Become a Mentor</a>
+      </div>
+    </div>
+
+    <div style="margin-top:18px" class="cards">
+      <div class="card">
+        <h4>Confidence Labs</h4>
+        <p>Interactive sessions focused on self-esteem, body positivity and communication.</p>
+      </div>
+      <div class="card">
+        <h4>Leadership Academy</h4>
+        <p>Short courses on leadership, teamwork and project planning.</p>
+      </div>
+      <div class="card">
+        <h4>Creative Labs</h4>
+        <p>Arts, storytelling, and performance to explore identity and voice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="container">
+    <div class="section-title center">Gallery</div>
+    <p class="center" style="max-width:800px;margin:8px auto 20px;color:rgba(90,63,54,0.75)">Moments from our programs, workshops and events.</p>
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- Replace src with real photos -->
+      <img src="/assets/gallery1.jpg" alt="Workshop" data-full="/assets/gallery1-large.jpg">
+      <img src="/assets/gallery2.jpg" alt="Mentor" data-full="/assets/gallery2-large.jpg">
+      <img src="/assets/gallery3.jpg" alt="Performance" data-full="/assets/gallery3-large.jpg">
+      <img src="/assets/gallery4.jpg" alt="Ceremony" data-full="/assets/gallery4-large.jpg">
+      <img src="/assets/gallery5.jpg" alt="Activity" data-full="/assets/gallery5-large.jpg">
+      <img src="/assets/gallery6.jpg" alt="Camp" data-full="/assets/gallery6-large.jpg">
+      <img src="/assets/gallery7.jpg" alt="Group" data-full="/assets/gallery7-large.jpg">
+      <img src="/assets/gallery8.jpg" alt="Smile" data-full="/assets/gallery8-large.jpg">
+    </div>
+  </section>
+
+  <!-- DONATE -->
+  <section id="donate" class="container">
+    <div class="section-title center">Support She Can</div>
+    <div style="max-width:900px;margin:0 auto" class="donate-box">
+      <div>
+        <p style="color:rgba(90,63,54,0.85)">Your donation helps us run mentorship programs, supply learning materials and fund community events. Any amount makes a difference.</p>
+        <div style="margin-top:12px" class="donate-amounts">
+          <div class="amount" onclick="selectAmount(10)">$10</div>
+          <div class="amount" onclick="selectAmount(25)">$25</div>
+          <div class="amount" onclick="selectAmount(50)">$50</div>
+          <div class="amount" onclick="selectAmount(100)">$100</div>
+        </div>
+        <div style="margin-top:14px">
+          <label style="font-weight:600">Or enter an amount</label>
+          <div style="display:flex;gap:10px;margin-top:8px"><input id="customAmount" type="number" placeholder="$25" style="flex:1"/><button class="btn btn-primary" onclick="donateNow()">Donate</button></div>
+        </div>
+      </div>
+
+      <aside style="background:linear-gradient(180deg,var(--pink-100),#fff);padding:18px;border-radius:12px">
+        <div style="font-weight:700">Why donate?</div>
+        <ul style="padding-left:18px;margin:8px 0">
+          <li>Fund scholarships and materials</li>
+          <li>Keep mentorship programs free</li>
+          <li>Support community outreach</li>
+        </ul>
+        <div style="font-size:13px;color:rgba(90,63,54,0.7)">Payments are processed securely via your chosen payment provider. (Add Stripe/PayPal integration when ready.)</div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- VOLUNTEER -->
+  <section id="volunteer" class="container">
+    <div class="section-title center">Volunteer with Us</div>
+    <div style="max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 380px;gap:20px">
+      <div>
+        <p style="color:rgba(90,63,54,0.85)">Join our team of mentors, workshop hosts and community supporters. Your time and skills change lives.</p>
+        <form class="volunteer-form" onsubmit="submitVolunteer(event)">
+          <input type="text" id="vname" placeholder="Your full name" required>
+          <input type="email" id="vemail" placeholder="Email address" required>
+          <input type="text" id="vrole" placeholder="Interests / skills (e.g. mentoring, workshops)">
+          <textarea id="vmessage" placeholder="Tell us why you'd like to volunteer" rows="4"></textarea>
+          <button class="btn btn-primary" type="submit">Apply to Volunteer</button>
+        </form>
+      </div>
+      <aside style="background:var(--white);padding:18px;border-radius:12px;box-shadow:0 8px 22px rgba(90,63,54,0.04)">
+        <div style="font-weight:700;margin-bottom:8px">Volunteer Benefits</div>
+        <ul style="padding-left:18px;color:rgba(90,63,54,0.8)">
+          <li>Training & support</li>
+          <li>Certificate of recognition</li>
+          <li>Opportunities to lead programs</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- BLOG -->
+  <section id="blog" class="container">
+    <div class="section-title center">From the Blog</div>
+    <div class="blog-grid" style="margin-top:18px">
+      <article class="post">
+        <img src="/assets/post1.jpg" alt="Post 1">
+        <div class="post-content">
+          <div style="font-weight:700">How Mentorship Changes Lives</div>
+          <p style="font-size:14px;color:rgba(90,63,54,0.75)">Stories from mentees who discovered new confidence and direction.</p>
+        </div>
+      </article>
+
+      <article class="post">
+        <img src="/assets/post2.jpg" alt="Post 2">
+        <div class="post-content">
+          <div style="font-weight:700">Leadership Tips for Young Girls</div>
+          <p style="font-size:14px;color:rgba(90,63,54,0.75)">Practical exercises to build leadership in small groups.</p>
+        </div>
+      </article>
+
+      <article class="post">
+        <img src="/assets/post3.jpg" alt="Post 3">
+        <div class="post-content">
+          <div style="font-weight:700">How to Start a Community Circle</div>
+          <p style="font-size:14px;color:rgba(90,63,54,0.75)">Step-by-step guide to launching a She Can circle in your neighborhood.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CONTACT / FOOTER CTA -->
+  <section id="contact" class="container">
+    <div style="display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:24px;background:var(--white);border-radius:12px;box-shadow:0 10px 30px rgba(90,63,54,0.04)">
+      <div>
+        <div style="font-weight:800;font-size:18px">Get in touch</div>
+        <div style="color:rgba(90,63,54,0.8)">Email: hello@shecan.org • Instagram: @shecaninitiative</div>
+      </div>
+      <div style="display:flex;gap:12px">
+        <a class="btn btn-outline" href="#contact">Contact</a>
+        <a class="btn btn-primary" href="#donate">Donate</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer center">
+  <div class="container">
+    <div style="margin-bottom:8px">© <span id="year"></span> She Can Initiative — All rights reserved</div>
+    <div style="font-size:13px;color:rgba(90,63,54,0.7)">Designed with care • Empowering girls everywhere</div>
+  </div>
+</footer>
+
+<!-- Modal for gallery lightbox -->
+<div id="modal" class="modal" onclick="closeModal()"><img id="modalImg" src="" alt="Large image"></div>
+
+<script>
+  // Set current year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Gallery lightbox
+  const gallery = document.getElementById('galleryGrid');
+  const modal = document.getElementById('modal');
+  const modalImg = document.getElementById('modalImg');
+  gallery?.addEventListener('click', (e)=>{
+    const img = e.target.closest('img');
+    if(!img) return;
+    const src = img.dataset.full || img.src;
+    modalImg.src = src;
+    modal.classList.add('open');
+  })
+  function closeModal(){modal.classList.remove('open');modalImg.src=''}
+
+  // Donate behaviour (placeholder)
+  function selectAmount(v){document.getElementById('customAmount').value = v}
+  function donateNow(){
+    const amt = document.getElementById('customAmount').value || 0;
+    if(!amt || amt<=0){alert('Please enter a valid donation amount');return}
+    // Replace with real payment integration (Stripe / PayPal)
+    alert('Thank you — you are about to donate $'+amt+' (demo). Integrate Stripe/PayPal to take real payments.)');
+  }
+
+  // Volunteer form (demo)
+  function submitVolunteer(e){
+    e.preventDefault();
+    const name = document.getElementById('vname').value;
+    const email = document.getElementById('vemail').value;
+    alert('Thanks '+name+' — we\'ll contact you at '+email+' about volunteer opportunities (demo).');
+    e.target.reset();
+  }
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',function(e){
+      // prevent default only for on-page anchors
+      const href = this.getAttribute('href');
+      if(href.length>1){
+        e.preventDefault();
+        document.querySelector(href)?.scrollIntoView({behavior:'smooth'});
+      }
+    })
+  })
+
+  // Accessibility: keyboard close modal
+  document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeModal() })
+</script>
+
+</body>
+</html>
